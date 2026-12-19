@@ -2,6 +2,16 @@
 
 Puls AI is a local-first coding assistant with a LangGraph agent, streamed terminal responses, and approval-based workspace file tools. It supports Groq, OpenAI, Google, OpenRouter, and FreeLLMAPI model providers.
 
+## Try an approval decision
+
+Ask Puls to create a short text file in a disposable workspace. Review the proposed change and decline it at the prompt.
+
+```text
+Apply these changes? [y/N] n
+```
+
+Check that the proposed file was never written. The [architecture notes](./docs/architecture.md) describe how the agent routes tool calls. The [permission tests](./tests/unit/permission-prompt.test.js) cover the approval prompt.
+
 ## Install and run
 
 Requires Node.js 22.12 or later. Install the locked dependencies and start the CLI:
